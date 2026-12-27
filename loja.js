@@ -31,15 +31,26 @@ $("ver").textContent = `Ver as ${PECAS.length} peças`;
 
 // ---------- peças
 const grade = $("grade"), filtros = $("filtros");
-const tipos = ["Todas", ...new Set(PECAS.map(p => p.tipo))];
-filtros.innerHTML = tipos.map(t => `<button data-v="${t}">${t}</button>`).join("");
+// Cada linha reúne as peças de um fornecedor. O nome da linha vem da gestão; o do fornecedor não aparece aqui.
+const linhas = [...new Set(PECAS.map(p => p.linha).filter(Boolean))];
+let linhaAtual = "";
+const daLinha = () => PECAS.filter(p => !linhaAtual || p.linha === linhaAtual);
+$("linhas").hidden = linhas.length < 2;
+$("linhas").innerHTML = ["", ...linhas].map(l => `<button data-v="${l}">${l || "Tudo"} <small>${PECAS.filter(p => !l || p.linha === l).length}</small></button>`).join("");
+function escolheLinha(l) {
+  linhaAtual = l;
+  marca($("linhas"), l);
+  const tipos = ["Todas", ...new Set(daLinha().map(p => p.tipo))];
+  filtros.innerHTML = tipos.map(t => `<button data-v="${t}">${t}</button>`).join("");
+  filtra(tipos.includes(tipoAtual) ? tipoAtual : "Todas");
+}
 const tamanhos = p => esgotada(p) ? `<span>Esgotada</span>` : p.tams.map(t => `<button ${temTam(p, t) ? "" : "disabled"} data-peca="${p.id}" data-tam="${t}" aria-label="${p.nome}, tamanho ${t}">${t}</button>`).join("");
 let tipoAtual = "Todas", limite = LOTE;
 function filtra(tipo, quantas = LOTE) {
   tipoAtual = tipo; limite = quantas;
   marca(filtros, tipo);
-  const lista = PECAS.filter(p => tipo === "Todas" || p.tipo === tipo);
-  grade.innerHTML = lista.slice(0, limite).map(p => `<article class="card">
+  const lista = daLinha().filter(p => tipo === "Todas" || p.tipo === tipo);
+  grade.innerHTML = lista.slice(0, limite).map((p, i) => `${linhas.length > 1 && p.linha && p.linha !== lista[i - 1]?.linha ? `<h3 class="titulo-linha">${p.linha}</h3>` : ""}<article class="card">
     <div class="quadro"><button data-peca="${p.id}" aria-label="Ver ${p.nome}">${foto(p.fotos[0], p.nome, 'loading="lazy"')}${p.fotos[1] ? foto(p.fotos[1], "", 'loading="lazy"') : ""}</button><div class="tams">${tamanhos(p)}</div></div>
     <h3>${p.nome}</h3><p class="preco">${reais(p.preco)}</p>
     <div class="bolas" role="img" aria-label="Cores: ${p.cores.join(", ")}">${p.cores.slice(0, BOLAS).map(c => `<i style="--c:${CORES[c]}"></i>`).join("")}${p.cores.length > BOLAS ? `<small>+${p.cores.length - BOLAS}</small>` : ""}</div></article>`).join("")
@@ -48,8 +59,9 @@ function filtra(tipo, quantas = LOTE) {
   $("mais").textContent = `Ver mais peças (${Math.min(limite, lista.length)} de ${lista.length})`;
 }
 filtros.onclick = e => { const b = e.target.closest("button"); if (b) filtra(b.dataset.v); };
-filtra("Todas");
-$("mais").onclick = () => { const antes = limite; filtra(tipoAtual, limite + LOTE); grade.children[antes]?.querySelector("button")?.focus({ preventScroll: true }); };
+$("linhas").onclick = e => { const b = e.target.closest("button"); if (b) escolheLinha(b.dataset.v); };
+escolheLinha("");
+$("mais").onclick = () => { const antes = limite; filtra(tipoAtual, limite + LOTE); grade.querySelectorAll(".card")[antes]?.querySelector("button")?.focus({ preventScroll: true }); };
 
 // ---------- o dia. A lua cobre o sol conforme a noite chega.
 const lua = { "amanhecer": 15, "sol-alto": 40, "fim-de-tarde": 9, "noite": 3 };
