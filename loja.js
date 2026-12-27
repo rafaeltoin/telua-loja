@@ -31,7 +31,7 @@ $("ver").textContent = `Ver as ${PECAS.length} peças`;
 
 // ---------- peças
 const grade = $("grade"), filtros = $("filtros");
-// Cada linha reúne as peças de um fornecedor. O nome da linha vem da gestão; o do fornecedor não aparece aqui.
+// Cada linha reúne as peças de um fornecedor. O nome vem da gestão e, a pedido do dono, é o nome do fornecedor.
 const linhas = [...new Set(PECAS.map(p => p.linha).filter(Boolean))];
 let linhaAtual = "";
 const daLinha = () => PECAS.filter(p => !linhaAtual || p.linha === linhaAtual);
