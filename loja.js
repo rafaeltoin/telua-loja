@@ -69,7 +69,7 @@ $("dia").innerHTML = looks.map((f, i) => `<section class="fase ${f.id}" id="${f.
   <div class="cena"><img src="img/${f.id}-look-1100.webp" srcset="img/${f.id}-look-600.webp 600w, img/${f.id}-look-1100.webp 1100w" sizes="(max-width:760px) 100vw, 44vw" width="1100" height="1470" loading="lazy" alt="Look ${f.nome}">
     ${f.pontos.map(p => `<button class="ponto" data-peca="${p.peca}" style="left:${p.x}%;top:${p.y}%" aria-label="Ver ${acha(p.peca).nome}"></button>`).join("")}
     ${f.video ? `<button class="tocar" data-video="${f.video}">Ver em vídeo</button>` : ""}</div>
-  <div class="look"><h2><svg width="34" height="34" viewBox="0 0 26 26" aria-hidden="true"><defs><clipPath id="disco${i}"><circle cx="13" cy="13" r="12"/></clipPath></defs><circle cx="13" cy="13" r="12" fill="${f.id === "fim-de-tarde" ? "#f6ebdd" : "#ff5a4e"}"/><circle cx="${13 + lua[f.id]}" cy="13" r="12" fill="${f.id === "noite" ? "#f6ebdd" : "#3a1730"}" clip-path="url(#disco${i})"/></svg>${f.nome}</h2>
+  <div class="look"><h2><svg width="34" height="34" viewBox="0 0 26 26" aria-hidden="true"><defs><clipPath id="disco${i}"><circle cx="13" cy="13" r="12"/></clipPath></defs><circle cx="13" cy="13" r="12" fill="${f.id === "noite" ? "#e9e4e2" : "#1b191b"}"/><circle cx="${13 + lua[f.id]}" cy="13" r="12" fill="${f.id === "noite" ? "#1b191b" : "#e9e4e2"}" clip-path="url(#disco${i})"/></svg>${f.nome}</h2>
     <blockquote>${f.frase}</blockquote>
     ${f.pontos.map(({ peca }) => { const p = acha(peca); return `<div class="item"><div><h3>${p.nome}</h3><p class="preco">${reais(p.preco)}</p></div><div class="op">${tamanhos(p)}</div><p>${p.texto}</p></div>`; }).join("")}</div>
 </section>`).join("");
@@ -134,13 +134,13 @@ document.addEventListener("click", e => {
 
 // ---------- sacola
 let itens = [];
-try { itens = JSON.parse(localStorage.getItem("telua-sacola") || "[]").filter(i => { const p = acha(i.id); return p && p.cores.includes(i.cor) && p.tams.includes(i.tam) && temPar(p, i.cor, i.tam) && i.qtd > 0; }); } catch {}
+try { itens = JSON.parse(localStorage.getItem("ylva-sacola") || localStorage.getItem("telua-sacola") || "[]").filter(i => { const p = acha(i.id); return p && p.cores.includes(i.cor) && p.tams.includes(i.tam) && temPar(p, i.cor, i.tam) && i.qtd > 0; }); } catch {}
 const total = () => itens.reduce((s, i) => s + acha(i.id).preco * i.qtd, 0);
 function guarda() {
   $("conta").textContent = itens.reduce((s, i) => s + i.qtd, 0);
-  try { localStorage.setItem("telua-sacola", JSON.stringify(itens)); } catch {}
+  try { localStorage.setItem("ylva-sacola", JSON.stringify(itens)); } catch {}
 }
-const pedido = () => ["Oi, Teluá! Quero fazer este pedido:", "", ...itens.map(i => `${i.qtd}x ${acha(i.id).nome}, ${i.cor}, tamanho ${i.tam}: ${reais(acha(i.id).preco * i.qtd)}`), "", `Total das peças: ${reais(total())}`, "Pode confirmar a disponibilidade e o frete?"].join("\n");
+const pedido = () => ["Oi, Ylva! Quero fazer este pedido:", "", ...itens.map(i => `${i.qtd}x ${acha(i.id).nome}, ${i.cor}, tamanho ${i.tam}: ${reais(acha(i.id).preco * i.qtd)}`), "", `Total das peças: ${reais(total())}`, "Pode confirmar a disponibilidade e o frete?"].join("\n");
 function desenhaSacola() {
   const fim = LOJA.whatsapp
     ? `<a class="cheio" target="_blank" rel="noopener" href="https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(pedido())}">Enviar pedido no WhatsApp</a>`

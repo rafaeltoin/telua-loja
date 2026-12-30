@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Teluá moda fitness</title>
-<meta name="claude:search" content="Loja virtual da marca de moda fitness feminina Teluá. A pessoa filtra as peças, copia looks de quatro fases do dia, acha o tamanho numa fita métrica e monta uma sacola que vira pedido de WhatsApp. Abre com quatro fotos lado a lado, do amanhecer à noite, e o fundo muda de lilás a ameixa. Também: site, e-commerce, vitrine, catálogo.">
-<meta name="description" content="Moda fitness feminina. Veja as peças e monte seu pedido pelo WhatsApp.">
-<link rel="icon" href="img/telua-simbolo.svg">
+<title>Ylva fitwear</title>
+<meta name="claude:search" content="Loja virtual da Ylva fitwear, moda fitness feminina de Fortaleza. A pessoa filtra as peças, vê cores e tamanhos e monta uma sacola que vira pedido de WhatsApp. Abre com quatro fotos lado a lado, do amanhecer à noite, em preto e creme, com o logo da loba e da lua. Também: site, e-commerce, vitrine, catálogo.">
+<meta name="description" content="Ylva fitwear, a marca da lua que abraça o sol. Moda fitness feminina de Fortaleza. Veja as peças e monte seu pedido pelo WhatsApp.">
+<link rel="icon" href="img/ylva-icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Unbounded:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
 <script src="dados.js" defer></script>
 <script src="pecas.js" defer></script>
@@ -20,22 +20,22 @@
 <p id="aviso">Site em preparação: peças, cores e preços ainda podem mudar</p>
 
 <header id="menu">
-  <a class="logo" href="#inicio" aria-label="Teluá, início"><img src="img/telua-claro.svg" alt="" width="118" height="42"><img src="img/telua-principal.svg" alt="" width="118" height="42"></a>
-  <nav aria-label="Principal"><a href="#pecas">Peças</a><a href="#dia">Copie o look</a><a href="#medidas">Medidas</a><a href="#comprar">Como comprar</a></nav>
+  <a class="logo" href="#inicio" aria-label="Ylva, início"><img src="img/ylva-horizontal-claro.svg" alt="" width="152" height="76"><img src="img/ylva-horizontal-preto.svg" alt="" width="152" height="76"></a>
+  <nav aria-label="Principal"><a href="#pecas">Peças</a><a href="#dia">Copie o look</a><a href="#medidas">Medidas</a><a href="#marca">A marca</a><a href="#comprar">Como comprar</a></nav>
   <button id="abrir-sacola" aria-haspopup="dialog">Sacola <b id="conta">0</b></button>
 </header>
 
 <main>
 <section class="abertura" id="inicio">
   <div class="ceu">
-    <a href="#amanhecer"><img src="img/amanhecer-2-960.webp" srcset="img/amanhecer-2-480.webp 480w, img/amanhecer-2-960.webp 960w" sizes="(max-width:760px) 50vw, 45vw" width="960" height="1280" alt="Mulher loira de cabelo ondulado com macacão marrom de filetes brancos ao nascer do sol" fetchpriority="high"><span>Amanhecer</span></a>
-    <a href="#sol-alto"><img src="img/sol-alto-2-960.webp" srcset="img/sol-alto-2-480.webp 480w, img/sol-alto-2-960.webp 960w" sizes="(max-width:760px) 50vw, 45vw" width="960" height="1280" alt="Mulher morena de cabelo liso com top e short rosa sob sol forte"><span>Sol alto</span></a>
-    <a href="#fim-de-tarde"><img src="img/fim-de-tarde-2-960.webp" srcset="img/fim-de-tarde-2-480.webp 480w, img/fim-de-tarde-2-960.webp 960w" sizes="(max-width:760px) 50vw, 45vw" width="960" height="1280" alt="Mulher de lenço azul na cabeça com conjunto terracota nas montanhas ao pôr do sol"><span>Fim de tarde</span></a>
-    <a href="#noite"><img src="img/noite-2-960.webp" srcset="img/noite-2-480.webp 480w, img/noite-2-960.webp 960w" sizes="(max-width:760px) 50vw, 45vw" width="960" height="1280" alt="Mulher negra de cabelo cacheado com conjunto azul à noite, com a lua ao fundo"><span>Noite</span></a>
+    <a href="#amanhecer"><img src="img/abertura-amanhecer-960.webp" srcset="img/abertura-amanhecer-480.webp 480w, img/abertura-amanhecer-960.webp 960w" sizes="(max-width:760px) 50vw, 45vw" width="960" height="1280" alt="Mulher loira com macacão marrom de vieses brancos entre coqueiros, de manhã" fetchpriority="high"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M12 1A11 11 0 0 0 12 23 15 15 0 0 1 12 1Z"/></svg>Amanhecer</span></a>
+    <a href="#sol-alto"><img src="img/abertura-sol-alto-960.webp" srcset="img/abertura-sol-alto-480.webp 480w, img/abertura-sol-alto-960.webp 960w" sizes="(max-width:760px) 50vw, 45vw" width="960" height="1280" alt="Mulher de cabelo escuro com top rosa na praia, sob sol forte"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><circle cx="12" cy="12" r="11"/></svg>Sol alto</span></a>
+    <a href="#fim-de-tarde"><img src="img/abertura-fim-de-tarde-960.webp" srcset="img/abertura-fim-de-tarde-480.webp 480w, img/abertura-fim-de-tarde-960.webp 960w" sizes="(max-width:760px) 50vw, 45vw" width="960" height="1280" alt="Mulher de lenço claro com top terracota na praia, com jangadas ao fundo"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M12 1A11 11 0 0 1 12 23Z"/></svg>Fim de tarde</span></a>
+    <a href="#noite"><img src="img/abertura-noite-960.webp" srcset="img/abertura-noite-480.webp 480w, img/abertura-noite-960.webp 960w" sizes="(max-width:760px) 50vw, 45vw" width="960" height="1280" alt="Mulher negra de cabelo cacheado com top azul na orla à noite, com a lua no céu"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M12 1A11 11 0 0 1 12 23 15 15 0 0 0 12 1Z"/></svg>Noite</span></a>
   </div>
   <div class="lema">
-    <h1>Movimento em todas as fases.</h1>
-    <p>Moda fitness feminina.</p>
+    <h1>A marca da lua que abraça o sol.</h1>
+    <p>Moda fitness feminina de Fortaleza.</p>
     <a class="cheio" id="ver" href="#pecas">Ver as peças</a>
   </div>
 </section>
@@ -56,6 +56,20 @@
   <div class="resposta" id="resposta" aria-live="polite"></div>
 </section>
 
+<section class="marca" id="marca">
+  <img class="foto" src="img/marca-noite-1100.webp" srcset="img/marca-noite-600.webp 600w, img/marca-noite-1100.webp 1100w" sizes="(max-width:760px) 100vw, 42vw" width="1100" height="1466" loading="lazy" alt="Mulher com conjunto azul caminhando na orla à noite, com a lua no céu">
+  <div>
+    <img class="simbolo" src="img/ylva-simbolo-preto.svg" alt="Símbolo da Ylva: uma loba de cabeça erguida diante de uma lua fina" width="160" height="201" loading="lazy">
+    <h2>Do primeiro sol à última volta na orla</h2>
+    <p>A Ylva veste o treino que começa com o sol e o que termina com a lua.</p>
+    <dl>
+      <dt>A loba</dt><dd>Cabeça erguida e olhar calmo.</dd>
+      <dt>A lua</dt><dd>Fina e aberta, passa por trás dela e abraça a cena.</dd>
+      <dt>O sol</dt><dd>Fica fora do desenho. Ele está na luz das nossas fotos, da manhã ao fim de tarde.</dd>
+    </dl>
+  </div>
+</section>
+
 <section class="comprar" id="comprar">
   <h2>O pedido fecha na conversa</h2>
   <div>
@@ -71,10 +85,10 @@
 </main>
 
 <footer>
-  <p>Teluá vem de Theia, a mãe do Sol e da Lua. O acento do nome é uma lua abraçando o sol.</p>
-  <nav aria-label="Rodapé"><a href="#pecas">Peças</a><a href="#dia">Copie o look</a><a href="#medidas">Medidas</a><a href="#comprar">Como comprar</a></nav>
-  <img src="img/telua-claro.svg" alt="Teluá" width="1200" height="426" loading="lazy">
-  <small>As fotos da abertura e as das peças com o logo são ilustrativas, criadas com modelos virtuais.</small>
+  <p>Ylva fitwear. A marca da lua que abraça o sol.</p>
+  <nav aria-label="Rodapé"><a href="#pecas">Peças</a><a href="#dia">Copie o look</a><a href="#medidas">Medidas</a><a href="#marca">A marca</a><a href="#comprar">Como comprar</a></nav>
+  <img src="img/ylva-nome-claro.svg" alt="Ylva" width="1200" height="401" loading="lazy">
+  <small>As fotos com o nome Ylva são ilustrativas, criadas com modelos virtuais.</small>
 </footer>
 
 <dialog id="peca" aria-labelledby="peca-nome"></dialog>
